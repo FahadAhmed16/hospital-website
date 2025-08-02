@@ -1,0 +1,238 @@
+
+        :root {
+            --primary-red: #d90429;
+            --secondary-red: #ef233c;
+            --secondary-white: #ffffff;
+            --light-gray: #f8f9fa;
+            --dark-text: #2b2d42;
+            --light-text: #8d99ae;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            color: var(--dark-text);
+        }
+
+        /* --- Navigation Bar --- */
+        .navbar {
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            background-color: var(--secondary-white) !important;
+        }
+        .navbar-brand {
+            font-weight: 700;
+            color: var(--primary-red) !important;
+        }
+        .nav-link {
+            font-weight: 500;
+            color: var(--dark-text) !important;
+            transition: color 0.3s;
+        }
+        .nav-link:hover, .nav-link.active {
+            color: var(--primary-red) !important;
+        }
+        
+        /* --- Hero Section --- */
+        #hero {
+            background: linear-gradient(rgba(0,0,0, 0.3), rgba(0,0,0, 0.3)), url(./james-kovin-Dg_Y0A3l0KA-unsplash.jpg) no-repeat center center;
+            background-size: cover;
+            padding: 120px 0;
+            text-align: center;
+        }
+        #hero h1 {
+            color: var(--primary-red);
+            font-weight: 700;
+        }
+        #typewriter {
+            color: var(--secondary-white);
+            font-size: 1.25rem;
+            min-height: 50px; /* Prevents layout shift */
+        }
+        #typewriter::after {
+            content: '|';
+            animation: blink 1s step-start infinite;
+        }
+        @keyframes blink {
+            50% { opacity: 0; }
+        }
+
+        /* --- Buttons --- */
+        .btn-primary {
+            background-color: var(--primary-red);
+            border-color: var(--primary-red);
+            padding: 12px 30px;
+            font-weight: 500;
+            transition: all 0.3s ease-in-out;
+            box-shadow: 0 4px 15px rgba(217, 4, 41, 0.3);
+        }
+        .btn-primary:hover {
+            background-color: #b70323;
+            border-color: #b70323;
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(217, 4, 41, 0.4);
+        }
+
+        /* --- Section Styling --- */
+        .section-title {
+            color: var(--primary-red);
+            font-weight: 700;
+            margin-bottom: 50px;
+            position: relative;
+        }
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 4px;
+            background: var(--primary-red);
+            margin: 10px auto 0;
+            border-radius: 2px;
+        }
+        section {
+            padding: 80px 0;
+        }
+        
+        /* --- About Section --- */
+        #about {
+            background-color: var(--light-gray);
+        }
+        .about-img {
+            border-radius: 10px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+        .core-value-item i {
+            color: var(--primary-red);
+            font-size: 1.5rem;
+        }
+
+        /* --- Service Cards --- */
+        .card {
+            border: none;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        .card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.12);
+        }
+        .card-title {
+            color: var(--primary-red);
+        }
+        .service-icon {
+            font-size: 3rem;
+            color: var(--primary-red);
+            margin-bottom: 15px;
+        }
+        
+        /* --- Doctors Section Carousel --- */
+        #doctors {
+            background-color: var(--light-gray);
+            padding-bottom: 100px; /* Added space for carousel controls */
+        }
+        .doctor-card img {
+            height: 300px;
+            object-fit: cover;
+            object-position: top;
+        }
+        .carousel-control-prev,
+        .carousel-control-next {
+            width: 5%;
+            filter: invert(1) grayscale(100) brightness(0.5); /* Makes controls black */
+        }
+        .carousel-indicators {
+            bottom: -60px;
+        }
+        .carousel-indicators [data-bs-target] {
+            background-color: var(--primary-red);
+        }
+
+        /* --- Appointment & Contact Forms --- */
+        #appointment .card {
+            padding: 0;
+            cursor: pointer;
+            overflow: hidden;
+        }
+        #appointment .card-header {
+            background-color: var(--primary-red);
+            color: var(--secondary-white);
+            font-size: 1.5rem;
+            font-weight: 500;
+            text-align: center;
+            border-bottom: none;
+            border-radius: 10px; /* Rounded corners when collapsed */
+            padding: 20px;
+            position: relative;
+            transition: border-radius 0.7s ease-in-out;
+        }
+        #appointment .card:hover .card-header {
+             border-radius: 10px 10px 0 0; /* Adjust corners on hover */
+        }
+        .form-control:focus, .form-select:focus {
+            border-color: var(--primary-red);
+            box-shadow: 0 0 0 0.25rem rgba(217, 4, 41, 0.25);
+        }
+        .contact-info-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        .contact-info-item i {
+            font-size: 2rem;
+            color: var(--primary-red);
+            margin-right: 20px;
+        }
+        .social-icons a {
+            font-size: 1.5rem;
+            color: var(--dark-text);
+            margin-right: 15px;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        .social-icons a:hover {
+            color: var(--primary-red);
+        }
+
+        /* --- Appointment Hover Animation --- */
+        #appointment .card .card-body {
+            max-height: 0;
+            padding-top: 0;
+            padding-bottom: 0;
+            overflow: hidden;
+            transition: all 0.7s ease-in-out;
+        }
+        #appointment .card:hover .card-body {
+            max-height: 1000px; /* Large value to ensure form fits */
+            padding-top: 1.5rem;
+            padding-bottom: 1.5rem;
+        }
+        #appointment .card .card-header .icon-toggle {
+            font-size: 1.5rem;
+            position: absolute;
+            right: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+        }
+        #appointment .card .icon-toggle .bi-dash-circle {
+            display: none;
+        }
+        #appointment .card:hover .icon-toggle .bi-plus-circle {
+            display: none;
+        }
+        #appointment .card:hover .icon-toggle .bi-dash-circle {
+            display: inline-block;
+        }
+
+        /* --- Footer --- */
+        footer {
+            background-color: var(--primary-red);
+            color: var(--secondary-white);
+            padding: 30px 0;
+        }
+        footer p {
+            margin: 0;
+        }
+    
